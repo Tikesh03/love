@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Feedback Form</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#89f7fe,#66a6ff);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Form Container */
+.container{
+    background:#fff;
+    padding:25px;
+    width:350px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+/* Input Fields */
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:14px;
+}
+
+textarea{
+    height:90px;
+    resize:none;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:10px;
+    background:#4CAF50;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#43a047;
+}
+
+/* Message */
+#successMsg{
+    color:green;
+    text-align:center;
+    margin-top:10px;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Feedback Form</h2>
+
+    <form id="feedbackForm">
+        <input type="text" id="name" placeholder="Enter Your Name" required>
+
+        <input type="email" id="email" placeholder="Enter Your Email" required>
+
+        <select id="rating" required>
+            <option value="">Select Rating</option>
+            <option>⭐ 1</option>
+            <option>⭐⭐ 2</option>
+            <option>⭐⭐⭐ 3</option>
+            <option>⭐⭐⭐⭐ 4</option>
+            <option>⭐⭐⭐⭐⭐ 5</option>
+        </select>
+
+        <textarea id="feedback" placeholder="Write your feedback..." required></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="successMsg">✅ Thank you for your feedback!</div>
+</div>
+
+<script>
+document.getElementById("feedbackForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    alert("Thank you " + name + " for your feedback!");
+
+    document.getElementById("successMsg").style.display = "block";
+
+    document.getElementById("feedbackForm").reset();
+});
+</script>
+
+</body>
+</html>
